@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPERGOD
+  SCHOOL
+  TEACHER
+}
+
+enum Day {
+  LUNES
+  MARTES
+  MIERCOLES
+  JUEVES
+  VIERNES
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role
+  schoolId     Int?      @relation(fields: [schoolId], references: [id])
+  school       School?   @relation("UserToSchool")
+  schedules    Schedule[]
+  createdAt    DateTime  @default(now())
+}
+
+model School {
+  id          Int        @id @default(autoincrement())
+  name        String
+  description String?
+  color       String?
+  users       User[]     @relation("UserToSchool")
+  blocks      Block[]
+  schedules   Schedule[]
+}
+
+model Block {
+  id     Int     @id @default(autoincrement())
+  name   String
+  rooms  Room[]
+}
+
+model Room {
+  id       Int       @id @default(autoincrement())
+  number   String
+  blockId  Int       @relation(fields: [blockId], references: [id])
+  block    Block
+  schedules Schedule[]
+}
+
+model Schedule {
+  id         Int       @id @default(autoincrement())
+  roomId     Int       @relation(fields: [roomId], references: [id])
+  room       Room
+  day        Day
+  startHour  Int
+  endHour    Int
+  schoolId   Int       @relation(fields: [schoolId], references: [id])
+  school     School
+  teacherId  Int       @relation(fields: [teacherId], references: [id])
+  teacher    User
+  subject    String
+  createdAt  DateTime  @default(now())
+
+  @@unique([roomId, day, startHour])
+}

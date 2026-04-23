@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap');
+
+:root {
+  --bg-base: #0a0a0a;
+  --bg-surface: #111111;
+  --bg-elevated: #1a1a1a;
+  --border: #2a2a2a;
+  --accent-cyan: #00d4ff;
+  --accent-blue: #0066ff;
+  --text-primary: #fff;
+  --text-secondary: #888;
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+body {
+  background-color: var(--bg-base);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
